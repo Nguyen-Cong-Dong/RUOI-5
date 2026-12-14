@@ -1,0 +1,49 @@
+# Wi-Fi, API keys and local configuration
+.env
+.env.*
+!.env.example
+secrets.h
+Secrets.h
+arduino_secrets.h
+wifi_credentials.h
+config.local.*
+*.pem
+*.key
+*.pfx
+*.p12
+secrets/
+
+# Local device storage and raw captures
+queue.csv
+*.log
+tests/raw/
+private/
+
+# Arduino and PlatformIO
+.pio/
+.pioenvs/
+.piolibdeps/
+build/
+*.elf
+*.bin
+*.hex
+*.map
+*.o
+
+# Altium and office backups
+History/
+__Previews/
+*.PrjPcbStructure
+*.~(*).*
+~$*
+*.bak
+*.tmp
+*.aux
+*.synctex.gz
+
+# Local editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

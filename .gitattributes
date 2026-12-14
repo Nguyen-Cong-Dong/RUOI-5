@@ -1,0 +1,10 @@
+* text=auto
+*.md text eol=lf
+*.csv text eol=lf
+*.ino text eol=lf
+*.h text eol=lf
+*.cpp text eol=lf
+*.SchDoc binary
+*.PcbDoc binary
+*.ckt binary
+*.pdf binary
