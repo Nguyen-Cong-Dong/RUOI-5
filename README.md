@@ -2,36 +2,37 @@
 
 **ET3300 · Kỹ thuật vi xử lý · Nhóm 6 · Học kỳ 2026.1**
 
-RUOI-5 dùng ESP32 để ghi nhiệt độ, độ ẩm không khí, độ rọi, nhiệt độ bề mặt pin và điện áp bộ pin 2S. Nhóm sẽ so sánh đường cong xả ở các điều kiện môi trường khác nhau và ước tính điện năng tiêu thụ mỗi ngày.
+RUOI-5 dùng ESP32 để ghi nhiệt độ, độ ẩm không khí, độ rọi, nhiệt độ bề mặt pin và điện áp bộ pin 2S. Nhóm so sánh đường cong xả ở các điều kiện môi trường khác nhau và ước tính điện năng tiêu thụ mỗi ngày.
 
-[Phân công Tuần 9](docs/tuan-09.md) · [Sơ đồ chân](hardware/README.md) · [Kiểm thử](tests/README.md) · [Dữ liệu Cloud](cloud/README.md) · [Cách đóng góp](CONTRIBUTING.md)
+[Phân công Tuần 9](docs/tuan-09.md) · [Sơ đồ chân & BOM thực nhận](hardware/README.md) · [15 Test Case & Phiếu bàn giao](tests/README.md) · [Dữ liệu Cloud](cloud/README.md) · [Cách đóng góp](CONTRIBUTING.md)
 
 ## Tiến độ
 
-| Hạng mục | Trạng thái khi khởi tạo repo ngày 14/12/2026 |
+| Hạng mục | Trạng thái cập nhật ngày 16/12/2026 |
 | --- | --- |
-| Thiết kế và mô phỏng | Đã có sơ đồ Rev 1.2 và mô phỏng Tuần 8. Cần đối chiếu với mạch thực tế. |
-| Firmware ESP32 | Đang chờ Hào bổ sung mã kiểm thử và firmware V1. Repo chưa có bản để nạp. |
-| ThingSpeak | Chưa triển khai. Bảng trường dữ liệu đang ở mức đề xuất. |
-| Thử nghiệm thực tế | Chưa có kết quả trong repo. Các biểu mẫu hiện để trống. |
+| Thiết kế và mô phỏng | Đã có sơ đồ Rev 1.2 và mô phỏng Tuần 8 (giữ nguyên sơ đồ kết nối). |
+| Linh kiện & Lắp ráp | Đã mua đủ 100% linh kiện theo BOM thực nhận và bàn giao toàn bộ cho Hào để hàn tích hợp. |
+| Firmware ESP32 | Hào phụ trách viết và nạp firmware V1 sau khi hoàn tất 4 cổng kiểm tra nguồn (`TC-01`–`TC-04`). |
+| ThingSpeak | Huy (nhóm trưởng) phụ trách tạo kênh, chốt field/đơn vị, API/`bulk_update` và chuyển API Key riêng cho Hào. |
+| Kiểm thử & Nghiệm thu | Đông hoàn thiện bộ 15 Test Case (`TC-01`–`TC-15`); Hào chạy Gói A kiểm tra nhanh rồi bàn giao mạch chạy Gói B nghiệm thu `PCN`. |
 
-## Bắt đầu
+## Quy trình triển khai hiện hành
 
 ```sh
 git clone https://github.com/Nguyen-Cong-Dong/RUOI-5.git
 cd RUOI-5
 ```
 
-Nhóm chỉ có một bộ linh kiện. Trạm 1 kiểm tra nguồn độc lập trong lúc Trạm 2 dùng ESP32 để kiểm tra từng cảm biến và màn hình. Sau khi hai trạm ghi nhận kết quả, nhóm mới ghép hệ thống và chạy firmware tích hợp.
+Toàn bộ linh kiện đã được gom giao một mối cho **Hào** hàn lên phíp đục lỗ và gắn header cái cho các module. Trước khi cắm ESP32 và cảm biến, Hào bắt buộc đo kiểm đủ **4 cổng nguồn (`TC-01`–`TC-04`)**, sau đó chạy **Gói A (`TC-06`, `TC-07`)** và ghi [phiếu bàn giao nhanh](tests/phieu-ban-giao-nhanh.md) để **Đông** và **Huy (nhóm trưởng)** tiếp nhận mạch chạy tiếp các ca bơm lỗi (`TC-08`–`TC-10`) và thực nghiệm `PCN-02`–`PCN-05` (`TC-11`–`TC-15`).
 
 | Thư mục | Nội dung | Người phụ trách |
 | --- | --- | --- |
-| [firmware/main](firmware/main/) | Firmware tích hợp, gồm cả mã gửi dữ liệu | Hào |
-| [firmware/tests](firmware/tests/) | Sáu chương trình kiểm tra riêng | Hào |
-| [hardware](hardware/) | Sơ đồ, nguồn 2S, bảng chân và hồ sơ tích hợp | Đông |
-| [cloud](cloud/) | Cấu hình kênh, trường dữ liệu và yêu cầu gửi bù | Đông |
-| [docs/flowcharts](docs/flowcharts/) | Lưu đồ và phiên bản mã tương ứng | Đức |
-| [tests](tests/) | Ca kiểm thử, phép đo và minh chứng | Huy phụ trách báo cáo và hai trạm |
-| [docs](docs/) | Phân công, nhật ký, báo cáo và slide | Huy nhóm trưởng và Huy phụ trách báo cáo |
+| [firmware/main](firmware/main/) | Firmware tích hợp V1 (đọc cảm biến, OLED, LittleFS, ThingSpeak) | Hào |
+| [firmware/tests](firmware/tests/) | Ghi nhận kiểm thử nhanh sau hàn và kịch bản cô lập lỗi | Hào |
+| [hardware](hardware/) | Sơ đồ Rev 1.2, bảng chân, BOM thực nhận và thông số nguồn 2S | Đông (BOM/hồ sơ) · Hào (hàn mạch) |
+| [cloud](cloud/) | Cấu hình kênh ThingSpeak, bảng field, API và yêu cầu gửi bù | Huy (nhóm trưởng) |
+| [docs/flowcharts](docs/flowcharts/) | Lưu đồ thuật toán hai vòng và mã commit đối chiếu | Đức |
+| [tests](tests/) | 15 Test Case, phiếu bàn giao nhanh, phép đo và minh chứng | Đông (viết TC & nghiệm thu) · Hào, Huy, Đức |
+| [docs](docs/) | Kế hoạch tuần, nhật ký, báo cáo và 5 slide | Huy (nhóm trưởng) & Huy (báo cáo) |
 
-Không đưa mật khẩu Wi-Fi, khóa ThingSpeak hay ảnh chứa thông tin đăng nhập vào Git. Xem [hướng dẫn cấu hình cục bộ](cloud/README.md).
+Không đưa mật khẩu Wi-Fi, khóa ThingSpeak, địa chỉ cá nhân hay thông tin vận đơn vào Git. Xem [hướng dẫn cấu hình cục bộ](cloud/README.md).

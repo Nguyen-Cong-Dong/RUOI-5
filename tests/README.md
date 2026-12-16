@@ -1,14 +1,18 @@
 # Kiểm thử và minh chứng
 
-1. Huy phụ trách báo cáo điền mục tiêu, điều kiện và tiêu chí đạt cho từng ca trong [test-cases.csv](test-cases.csv).
-2. Mỗi lần chạy tạo một dòng trong [results.csv](results.csv). Ghi rõ môi trường thử, mã commit và phiên bản phần cứng. Giữ lại cả lần lỗi để so sánh sau khi sửa.
-3. Lưu số liệu theo [mẫu đo](measurements/README.md). Ảnh và log đã loại thông tin riêng đặt trong [evidence](evidence/) theo từng mã lần chạy.
+Bộ kiểm thử của `RUOI-5` gồm **15 ca (`TC-01`–`TC-15`)** định nghĩa trong [test-cases.csv](test-cases.csv), tách làm **hai gói thực thi độc lập tiến độ** để không bị tắc khi chỉ có một bộ phần cứng:
 
-| Nguồn kết quả | Nội dung |
-| --- | --- |
-| Trạm 1 | Điện áp từng điểm đo và điều kiện tải |
-| Trạm 2 | Cảm biến, màn hình, log Serial và thư viện |
-| Tích hợp | Firmware đã nạp, cảnh báo và dữ liệu gửi lên kênh |
-| Mô phỏng | Tệp mô phỏng, giá trị đặt và đầu ra quan sát được |
+1. **Gói A — Kiểm thử nhanh khi hàn xong (`Hào` thực hiện, ~20–30 phút):**
+   - **Cổng an toàn nguồn (`TC-01`–`TC-04`):** Bắt buộc đo kiểm ngoại quan, thông mạch, điện áp `TP2 = 4,9–5,1 V` có tải và cầu chia `BAT_ADC` **trước khi cắm ESP32 và các module cảm biến**.
+   - **Kiểm tra tích hợp & Cloud (`TC-06`, `TC-07`):** Quét I²C (`0x44`, `0x23`, `0x3C`), đọc đủ 3 cảm biến + OLED + `LittleFS`, gửi thử 3 bản ghi lên ThingSpeak (do Huy nhóm trưởng cấu hình và cấp khóa qua kênh riêng).
+   - Điền kết quả vào [Phiếu bàn giao nhanh](phieu-ban-giao-nhanh.md) và gửi kèm ảnh/Serial log.
+2. **Gói B — Nghiệm thu lỗi & thực nghiệm PCN (`Đông`, `Huy nhóm trưởng`, `Đức` tiếp nhận mạch thực hiện):**
+   - **An toàn pin 2S (`TC-05`):** Xác minh `Lishen LR1865SK 2S`, `BMS 2S 3A` và `TP5100 2S` (`<= 1,0 A`) trước khi chạy pin thật.
+   - **Bơm lỗi (`TC-08`–`TC-10`):** Mất Wi-Fi lưu đệm `LittleFS (/queue.csv)` và gửi bù `bulk_update.json`, tháo từng cảm biến không treo mạch, ngưỡng cảnh báo quá nhiệt `>= 45 °C`.
+   - **Hiệu chuẩn & Thực nghiệm PCN (`TC-11`–`TC-15`):** Hiệu chuẩn hai điểm `BAT_ADC` (`120 kΩ 1% / 33 kΩ 5%`), đo `MAE` nhiệt độ (`PCN-02`), chạy bền 24 giờ (`PCN-03`), xả pin ở hai mức nhiệt độ chênh `>= 10 °C` & tương quan `Lux–ΔT` (`PCN-04`), đo dòng nối tiếp qua `JP1` ước lượng `Wh/ngày` (`PCN-05`).
 
-Tên lần chạy đề xuất là `YYYYMMDD-TC-01-01`. Bảng ca kiểm thử chỉ mới giữ chỗ cho mười mã. Chưa có ca nào được xác nhận đạt.
+## Quy tắc ghi nhận kết quả
+
+- Mỗi lần chạy ghi một dòng vào [results.csv](results.csv) với mã lần chạy gợi ý `YYYYMMDD-TC-XX-01`, ghi rõ môi trường thử, phiên bản mạch và mã commit firmware. Giữ lại cả lần `FAIL` để đối chiếu sau khi sửa.
+- Lưu số liệu thô theo mẫu trong [measurements/](measurements/README.md).
+- Ảnh chụp và log Serial đã loại bỏ thông tin Wi-Fi, khóa API và dữ liệu cá nhân lưu trong [evidence/](evidence/) theo từng mã ca (ví dụ `evidence/TC-06/`). Nếu lưu log dạng `.txt` hoặc `.log`, bảo đảm đã lọc sạch bí mật trước khi commit.

@@ -16,6 +16,8 @@ secrets/
 # Local device storage and raw captures
 queue.csv
 *.log
+!tests/evidence/*.log
+!tests/evidence/**/*.log
 tests/raw/
 private/
 

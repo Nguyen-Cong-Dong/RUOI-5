@@ -1,1 +1,25 @@
 reference,component,model,quantity,unit,revision,verified,notes
+U1,Kit vi điều khiển trung tâm,DOIT ESP32 DevKit V1 30P (CP2102 Micro-USB),1,bộ,Rev 1.2,received,Đã bàn giao Hào; chưa kiểm thử điện
+J4,Cảm biến nhiệt độ - độ ẩm I2C,"SHT31-D (3V-5V, 0x44)",1,module,Rev 1.2,received,Đã bàn giao Hào; lắp dây rời 15-20 cm ra ngoài hộp tránh nhiệt LM2596/ESP32
+J6,Cảm biến cường độ ánh sáng I2C,BH1750 GY-302 (0x23),1,module,Rev 1.2,received,"Đã bàn giao Hào; cần hàn header đực 5P và nối ADDR xuống GND, cấu hình MTreg = 31"
+J7,Cảm biến nhiệt độ bề mặt pin 1-Wire,DS18B20 (GPIO27),1,chiếc,Rev 1.2,received,Đã bàn giao Hào; kiểm tra quy cách đầu dò dây hay TO-92 trước khi hàn/áp pin
+J5,Màn hình OLED I2C 0.96 inch,"OLED 128x64 I2C Trắng (SSD1315/SSD1306, Pin 1 = GND, 0x3C)",1,module,Rev 1.2,received,"Đã bàn giao Hào; đúng thứ tự Pin 1 = GND khớp J5, kiểm tra thư viện SSD1306/SSD1315"
+BAT,Pin sạc Li-ion 18650 (2S),"Lishen LR1865SK (2600 mAh, 3.65 V, 9.49 Wh/cell)",2,viên,Rev 1.2,received,"Thay cho Samsung 25R/30Q dự kiến; 2S = 7.3 V (18.98 Wh), sạc chuẩn <= 1.3 A (0-45 C); kiểm tra bổ sung cặp dự phòng cho bài 24h"
+BAT_HOLDER,Đế pin 2S 18650,Hộp đế pin 2 cell 18650 nối tiếp có dây,1,cái,Rev 1.2,received,Đo cân áp 2 cell chênh < 0.05 V trước khi lắp nối tiếp
+BMS,Mạch bảo vệ pin 2S,BMS 2S 3A Li-ion 18650,1,mạch,Rev 1.2,received,Hàn đúng thứ tự B- -> BM -> B+; kiểm tra chức năng cân bằng của mạch thực nhận
+CHG,Mạch sạc pin 2S CC/CV,TP5100 2S (8.4 V / 2 A),1,mạch,Rev 1.2,received,"Mua bổ sung thay bản TP5000 1S; hàn cầu SET 2S (8.4 V), kiểm tra trở Rs (R100) đặt dòng <= 1 A"
+ADAPTER,Nguồn sạc DC ngoài + giắc cái,Adapter 12 V / 2 A (sẵn có) + Jack DC cái 5.5x2.1 mm ra dây,1,bộ,Rev 1.2,received,"Chỉ cắm vào đầu vào TP5100 2S, tuyệt đối không cắm vào TP5000 1S"
+J2/J3,Module hạ áp DC-DC Buck,LM2596S-ADJ 3A,1,mạch,Rev 1.2,received,Chỉnh biến trở ~5.35-5.45 V không tải để TP2 đạt 4.9-5.1 V có tải trước khi nối ESP32
+D1,Diode Schottky chống ngược USB -> Buck,"1N5819 (1 A / 40 V, DO-41)",1,con,Rev 1.2,received,Thay 1N5817 do hết hàng tại Hà Nội; giữ nguyên vị trí gắn cứng sau vòng hồi tiếp LM2596
+F1,Cầu chì bảo vệ quá dòng + đế,Cầu chì ống thủy tinh 2 A (5x20 mm) + đế cầu chì 5x20 mm,1,bộ,Rev 1.2,received,Mua 5 cầu chì 2 A và 10 đế 5x20 mm; mắc ngay sau giắc pin J1
+SW1,Công tắc nguồn chính,"Công tắc bập bênh KCD1 (6 A 250 VAC / 10 A 125 VAC, 2 chân)",1,cái,Rev 1.2,received,Thay công tắc gạt mini SS12D07VG5 dòng nhỏ; hàn 2 dây mềm và bọc ống co nhiệt; luôn tắt khi sạc TP5100
+J1,Giắc nguồn khóa chiều từ cụm pin,Header đực JST-XH 2P + dây cái XH2.54 2P,1,bộ,Rev 1.2,received,Chống cắm ngược cực cụm pin 2S và hỗ trợ thay nhanh cặp pin dự phòng
+JP1,Jumper đo dòng nối tiếp,Header đực 2P (2.54 mm) + Jump chốt 2.54 mm,1,bộ,Rev 1.2,received,Gói 10 jump chốt; rút nắp để mắc nối tiếp ampe kế thang 10 A khi chạy TC-15
+R1,Điện trở trên cầu chia áp BAT_ADC,120 kOhm 1% 1/4W (gói 50 con),1,con,Rev 1.2,received,Thay 100 kOhm 1% trên bản vẽ; tỉ số mới k = 33/153 = 0.2157 (DIVIDER_RATIO = 4.6364)
+R2,Điện trở dưới cầu chia áp BAT_ADC,33 kOhm 5% 1/4W (túi điện trở),1,con,Rev 1.2,received,Dung sai 5% nên bắt buộc đo trị số thực và hiệu chuẩn 2 điểm (TC-11) trước khi lấy số liệu PCN
+R5,Điện trở kéo lên bus 1-Wire DS18B20,4.7 kOhm 5% 1/4W (túi điện trở),1,con,Rev 1.2,received,Lắp bắt buộc từ ONEWIRE_DQ lên 3V3; R3 và R4 (4.7 kOhm I2C) để trống DNP
+C1,Tụ hóa lọc nguồn chính 5V_VIN,470 uF / 16 V (gói 10 con),1,con,Rev 1.2,received,Mắc sau D1 tại TP2 để gánh xung dòng Wi-Fi của ESP32
+"C2-C4,C6-C9",Tụ gốm lọc cao tần nguồn,"Tụ gốm 104 (100 nF / 50 V, gói 10 con)",7,con,Rev 1.2,received,Lắp đủ 7 vị trí theo Rev 1.2 (C5 = 10 uF chân EN để trống DNP)
+D2,Diode Schottky kẹp bảo vệ ADC,BAT54,0,con,Rev 1.2,dnp,Không lắp mặc định (DNP) theo Rev 1.2
+TP1-TP5,Chân đo kiểm và header cắm module,Header đực 1x40P (1 thanh) + Header cái 1x40P (2 thanh),3,thanh,Rev 1.2,received,"Dùng để hàn chân cắm tháo rời cho ESP32/cảm biến/OLED, JP1 và điểm đo TP1-TP5"
+MECH,Vật tư lắp ráp và đấu nối,"Phíp đục lỗ Perfboard, Breadboard (sẵn có), 3 tệp dây Dupont 40P (Đ-Đ/C-C/Đ-C), dây đồng mềm nguồn, ống co nhiệt 4 mm (2 m)",1,bộ,Rev 1.2,received,"Dùng dây đồng mềm 20-22 AWG cho đường nguồn công suất 2S, dây Dupont cho tín hiệu và test"
